@@ -14,6 +14,13 @@ let package = Package(
             name: "Citadel",
             targets: ["Citadel"]
         ),
+        // Expose the bundled OpenBSD bcrypt_pbkdf KDF so downstream apps can
+        // decrypt OpenSSH key types Citadel itself does not parse (e.g. ECDSA),
+        // reusing this single vetted copy instead of vendoring a second one.
+        .library(
+            name: "CCitadelBcrypt",
+            targets: ["CCitadelBcrypt"]
+        ),
     ],
     dependencies: [
         // .package(path: "/Users/joannisorlandos/git/joannis/swift-nio-ssh"),
